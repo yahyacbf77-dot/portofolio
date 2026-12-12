@@ -1,11 +1,38 @@
+/* Warna mode terang (bawaan) */
 :root {
+  --bg: #f8f9fc;
+  --surface: #ffffff;
+  --border: #dfe2ea;
+  --text: #1b1e27;
+  --muted: #5a6072;
+  --accent: #c2256f;
+  --hero: #fbe0ee;
+}
+
+/* Warna mode gelap */
+:root.dark {
   --bg: #0f1117;
   --surface: #181b24;
   --border: #272b38;
   --text: #e6e8ee;
   --muted: #9aa0b2;
   --accent: #ff6fb5;
+  --hero: #3a1f33;
 }
+
+.theme-toggle {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  font-size: 1.2rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.theme-toggle:hover { border-color: var(--accent); }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -24,15 +51,16 @@ a:hover { text-decoration: underline; }
 .hero {
   text-align: center;
   padding: 5rem 1.25rem 3rem;
-  background: radial-gradient(ellipse at top, #3a1f33 0%, var(--bg) 70%);
+  background: radial-gradient(ellipse at top, var(--hero) 0%, var(--bg) 70%);
 }
 
 .eyebrow { color: var(--muted); letter-spacing: .1em; text-transform: uppercase; font-size: .85rem; }
+:root.dark .eyebrow { color: #cfd4e2; }
 
 h1 {
   font-size: clamp(4.5rem, 20vw, 9rem);
   line-height: 1.1;
-  background: linear-gradient(90deg, #fff, var(--accent));
+  background: linear-gradient(90deg, var(--text), var(--accent));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
